@@ -8,7 +8,7 @@ class KonkoMesh:
             self.add_vertex(point)
         self.edges: list[tuple[int, int]] = []     # list of edges in tuple format (v1, v2) TODO: Muuta puolittaisiksi särmiksi (half-edges)
         # TODO: edges don't currently have orientation or care if the vertices exist
-        self.triangles = []  # Lista kolmioista (triangles)
+        self.triangles = []  # Lista kolmioista (triangles), maybe add the circumcircle center via tuple for Voronoi checks later
         pass
     
     def add_vertex(self, vertex: tuple[float, float]) -> None:

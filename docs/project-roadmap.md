@@ -4,11 +4,11 @@ The goal is to implement a 2D Delaunay triangulation with the Bowyer–Watson al
 
 ## Definition of done
 
-- [ ] Given a valid set of 2D points, produce a triangulation that covers their convex hull.
-- [ ] Ensure every output triangle is counterclockwise and no input point lies inside the circumcircle of any output triangle.
-- [ ] Handle documented degenerate inputs consistently, including duplicates, collinear points, and cocircular points.
-- [ ] Validate triangulation structure and behavior with automated tests, not only visual inspection.
-- [ ] Document expected complexity, numerical limitations, and supported input cases.
+- [x] Given a valid set of 2D points, produce a triangulation that covers their convex hull.
+- [x] Ensure every output triangle is counterclockwise and no input point lies inside the circumcircle of any output triangle.
+- [x] Handle documented degenerate inputs consistently, including duplicates, collinear points, and cocircular points.
+- [x] Validate triangulation structure and behavior with automated tests, not only visual inspection.
+- [x] Document expected complexity, numerical limitations, and supported input cases.
 
 ## Phase 1 — Scope and design
 
