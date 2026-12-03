@@ -1,7 +1,6 @@
 import matplotlib.pyplot as plt
 import random
 
-# NOTE: Katso myöhemmin mikä tämä import practice on. Autoehdotettu testien korjauksen yhteydessä.
 if __package__:
     from .konkomesh import KonkoMesh
 else:

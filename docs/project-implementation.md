@@ -13,6 +13,10 @@ TODO: Käännä englanniksi ja puhtaaksikirjoita
 
 Pääohjelma saa syötteeksi tai sen avulla valitaan joukko pisteitä.
 
+- Triangulate.py toimii kantavana voimana ja sisältää raskaan trigonometrisen sisällön
+- KonkoMesh on taustalla oleva tietorakenne
+- bowyer_watson.py rakentuu näiden päälle ja suorittaa kolmioinnin
+
 -Pääohjelma
 |
 |

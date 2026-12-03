@@ -1,7 +1,7 @@
 from konkomesh import KonkoMesh
 from triangulate import is_point_in_circumcircle
 
-# Class for holding Voronoi triangulation data.abs
+# Class for holding Voronoi triangulation data
 # Triangulaation kolmion ympärysympyrän keskipiste on Voronoi piste
 # Triangulaation edgeä vastaa voronoi edge, mutta kohtisuoraan
 ## Ulkorajoilla edge saadaan pisteestä lähtevästä puolisuorasta joka on kohtisuoraan edgeä vastaan, parhaiten esitetty alkukoordinaattina ja normalisoituna suuntavektorina
