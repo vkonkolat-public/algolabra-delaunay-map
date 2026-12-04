@@ -47,3 +47,4 @@ Pääohjelma saa syötteeksi tai sen avulla valitaan joukko pisteitä.
 - Wikipedia delaunay, watson etc.
 - https://ianthehenry.com/posts/delaunay/ <-- lisää waybackmachine
 - https://people.csail.mit.edu/indyk/6.838-old/handouts/lec9.pdf
+- Circumcenter: https://ics.uci.edu/~eppstein/junkyard/circumcenter.html

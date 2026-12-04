@@ -83,7 +83,7 @@ def bowyer_watson(points: list[tuple[float, float]]) -> KonkoMesh:
 
     # Step 2: Remove triangles that contain vertices of the super triangle
     # Current iteration of KonkoMesh shoots itself in the foot by not having a sensible way to remove triangles
-    # which are stored in a list
+    # which are stored in a list    
     super_triangle_indices = {0, 1, 2}
     triangles = [
         tuple(v - 3 if v >= 3 else v for v in triangle)
@@ -103,14 +103,26 @@ def bowyer_watson(points: list[tuple[float, float]]) -> KonkoMesh:
     return mesh
 
 def main() -> None:
-
+    import time
     # visualisation test case
     # As of 2026-11-21 produces a stable triangulation for 10 points without visual glitches and no crashes.abs
     # No stress tetsts for perverse behaviour done yet, DEPR_NOTE: maybe 1000 points looking for abnormal exit
     # 2026-12-03 Worked up to 1000 points and 5000 points with noticeable performance drop due to no optimisation
     # The vertices and amount of triangles follow the n points, 2n triangles rule
-    random_points = matlib_visualiser.create_test_points(500, 100, 100)
+    # 100........ 1600
+    # Triangulation took 0.0200 s
+    # Triangulation took 0.0777 s
+    # Triangulation took 0.3202 s
+    # Triangulation took 1.2311 s
+    # Triangulation took 5.1191 s
+    # Algoritmin toimii n^2 tasolla
+
+    start_time = time.perf_counter()
+    random_points = matlib_visualiser.create_test_points(1600, 1000, 1000)
     mesh = bowyer_watson(random_points)
+    end_time = time.perf_counter()
+
+    print(f"Triangulation took {end_time - start_time:.4f} s")
     matlib_visualiser.matlib_visualisation(mesh)
 
 
