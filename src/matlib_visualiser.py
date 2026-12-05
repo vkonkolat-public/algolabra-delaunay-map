@@ -23,8 +23,8 @@ def matlib_visualisation(mesh: KonkoMesh) -> None:
     plt.figure()
     for triangle in mesh.get_triangles():
         vertices = [mesh.get_vertices()[i] for i in triangle]
-        x_coords = [v[0] for v in vertices]
-        y_coords = [v[1] for v in vertices]
+        x_coords = [vertex[0] for vertex in vertices]
+        y_coords = [vertex[1] for vertex in vertices]
         plt.fill(x_coords, y_coords, alpha=0.5)
     for vertex in mesh.get_vertices():
         plt.plot(vertex[0], vertex[1], 'o')
@@ -34,7 +34,6 @@ def matlib_visualisation(mesh: KonkoMesh) -> None:
 if __name__ == "__main__": # pragma: no cover
 
     test_points = create_test_points(6, 1000, 1000)
-    #test_points = [(10, 10), (20, 30), (30, 20), (40, 40), (50, 10), (60, 30)]
     mesh = KonkoMesh(test_points)
     mesh.add_triangle((0, 1, 2))
     mesh.add_triangle((1, 2, 3))

@@ -48,3 +48,4 @@ Pääohjelma saa syötteeksi tai sen avulla valitaan joukko pisteitä.
 - https://ianthehenry.com/posts/delaunay/ <-- lisää waybackmachine
 - https://people.csail.mit.edu/indyk/6.838-old/handouts/lec9.pdf
 - Circumcenter: https://ics.uci.edu/~eppstein/junkyard/circumcenter.html
+- Guibas & Stolfi https://dl.acm.org/doi/epdf/10.1145/282918.282923

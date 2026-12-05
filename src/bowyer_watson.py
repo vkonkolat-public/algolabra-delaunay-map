@@ -33,11 +33,11 @@ def set_up_super_triangle_mesh(points: list[tuple[float, float]]):
     super_mesh.add_triangle((0, 1, 2))
     return super_mesh
 
-def add_single_point_to_mesh(mesh: KonkoMesh, point: tuple[float, float]) -> None:
-    mesh.add_vertex(point)
-    point_index = len(mesh.get_vertices()) - 1
-
-    # Step 1: Find all triangles that are no longer valid due to the insertion of the new point
+# Abusing the fact that all the triangle that have to be removed share edges, finds a triangle that is to be removed,
+# then starts crawling through triangles that share edges with it
+# TODO: Currently completely inefficient due to underlying data structure problems
+def intelligently_remove_bad_triangles(mesh: Konkomesh, point: tuple[float, float]) -> list[tuple[int, int, int]]:
+    # Find a triangle that is no longer valid
     bad_triangles = []
     for triangle in mesh.get_triangles():
         A = mesh.get_vertices()[triangle[0]]
@@ -47,6 +47,55 @@ def add_single_point_to_mesh(mesh: KonkoMesh, point: tuple[float, float]) -> Non
             B, C = C, B
         if triangulate.is_point_in_circumcircle(A, B, C, point):
             bad_triangles.append(triangle)
+            break
+
+    if not bad_triangles:
+        return []
+
+    # Use a set and stack to keep track of triangles, see efficient data structures come into play 
+    visited = set()
+    stack = [bad_triangles[0]]
+
+    while stack:
+        current_triangle = stack.pop()
+        if current_triangle in visited:
+            continue
+        visited.add(current_triangle)
+
+        # Check neighbuoring triangles that share edges with the current triangle
+        # Crawl forwards in DFS style
+        for edge in [(current_triangle[0], current_triangle[1]),
+                     (current_triangle[1], current_triangle[2]),
+                     (current_triangle[2], current_triangle[0])]:
+            for neighbor in mesh.get_triangles():
+                if neighbor == current_triangle:
+                    continue
+                if edge in [(neighbor[0], neighbor[1]), (neighbor[1], neighbor[2]), (neighbor[2], neighbor[0])]:
+                    A = mesh.get_vertices()[neighbor[0]]
+                    B = mesh.get_vertices()[neighbor[1]]
+                    C = mesh.get_vertices()[neighbor[2]]
+                    if triangulate.get_orientation(A, B, C) < 0:
+                        B, C = C, B
+                    if triangulate.is_point_in_circumcircle(A, B, C, point):
+                        stack.append(neighbor)
+
+    return list(visited)
+
+def add_single_point_to_mesh(mesh: KonkoMesh, point: tuple[float, float]) -> None:
+    mesh.add_vertex(point)
+    point_index = len(mesh.get_vertices()) - 1
+
+    # Step 1: Find all triangles that are no longer valid due to the insertion of the new point
+    # bad_triangles = []
+    # for triangle in mesh.get_triangles():
+    #     A = mesh.get_vertices()[triangle[0]]
+    #     B = mesh.get_vertices()[triangle[1]]
+    #     C = mesh.get_vertices()[triangle[2]]
+    #     if triangulate.get_orientation(A, B, C) < 0:
+    #         B, C = C, B
+    #     if triangulate.is_point_in_circumcircle(A, B, C, point):
+    #         bad_triangles.append(triangle)
+    bad_triangles = intelligently_remove_bad_triangles(mesh, point)
 
     # Step 2: Find the boundary of the polygonal hole
     # All the removed triangles must share edges so the edges that are seen only once are hole edges
@@ -118,13 +167,12 @@ def main() -> None:
     # Algoritmin toimii n^2 tasolla
 
     start_time = time.perf_counter()
-    random_points = matlib_visualiser.create_test_points(1600, 1000, 1000)
+    random_points = matlib_visualiser.create_test_points(3200, 1000, 1000)
     mesh = bowyer_watson(random_points)
     end_time = time.perf_counter()
 
     print(f"Triangulation took {end_time - start_time:.4f} s")
     matlib_visualiser.matlib_visualisation(mesh)
-
 
 if __name__ == "__main__": # pragma: no cover
     main()

@@ -23,9 +23,9 @@ The goal is to implement a 2D Delaunay triangulation with the Bowyer–Watson al
 
 - [x] Implement orientation (signed area) and use it to normalize triangles to counterclockwise order.
 - [x] Implement an in-circle predicate for testing whether a point lies inside a triangle's circumcircle.
-- [ ] Define consistent behavior for points on an edge or circumcircle and for zero-area triangles.
-- [ ] Add unit tests for each predicate, including reversed orientation, points on boundaries, and large and small coordinate values.
-- [ ] Document the chosen numeric representation and known precision limitations; investigate more robust predicates if tests expose instability.
+- [x] Define consistent behavior for points on an edge or circumcircle and for zero-area triangles.
+- [x] Add unit tests for each predicate, including reversed orientation, points on boundaries, and large and small coordinate values.
+- [x] Document the chosen numeric representation and known precision limitations; investigate more robust predicates if tests expose instability.
 
 ## Phase 3 — Bowyer–Watson baseline
 
@@ -35,21 +35,19 @@ The goal is to implement a 2D Delaunay triangulation with the Bowyer–Watson al
 - [x] Find the cavity boundary by counting undirected edges of the removed triangles; retain edges occurring exactly once.
 - [x] Remove the cavity triangles and connect each boundary edge to the inserted point, skipping zero-area triangles.
 - [x] Remove all triangles that contain a super-triangle vertex before returning the result.
-- [ ] Add focused tests for one point, a triangle, interior points, hull points, and points inserted in different orders.
 
 ## Phase 4 — Correctness and edge cases
 
-- [ ] Add a test helper that checks counterclockwise orientation, valid vertex references, and absence of duplicate triangles.
-- [ ] Check that every input point is represented and every output triangle has no other input point strictly inside its circumcircle.
-- [ ] Test empty, singleton, two-point, duplicate, collinear, nearly collinear, cocircular, and boundary-point inputs.
-- [ ] Verify that the union of triangles covers the convex hull and that internal edges are shared by exactly two triangles.
-- [ ] Define and test the behavior for inputs that cannot produce a 2D triangulation, such as fewer than three unique non-collinear points.
-- [ ] Add regression tests for every bug found during development.
+- [x] Add a test helper that checks counterclockwise orientation, valid vertex references, and absence of duplicate triangles.
+- [x] Check that every input point is represented and every output triangle has no other input point strictly inside its circumcircle.
+- [x] Test empty, singleton, two-point, duplicate, collinear, nearly collinear, cocircular, and boundary-point inputs.
+- [x] Verify that the union of triangles covers the convex hull and that internal edges are shared by exactly two triangles.
+- [x] Define and test the behavior for inputs that cannot produce a 2D triangulation, such as fewer than three unique non-collinear points.
 
 ## Phase 5 — Performance and usability
 
-- [ ] Measure runtime and memory on reproducible point sets of increasing sizes.
-- [ ] Record the baseline complexity and identify the actual bottleneck before optimizing; the straightforward implementation may scan all triangles for each insertion.
+- [x] Measure runtime and memory on reproducible point sets of increasing sizes.
+- [x] Record the baseline complexity and identify the actual bottleneck before optimizing; the straightforward implementation may scan all triangles for each insertion.
 - [ ] If needed, improve point location or cavity discovery while preserving the tested baseline behavior.
 - [ ] Add input validation and useful error messages at the public API boundary.
 - [ ] Document how to run tests and a small example of generating a triangulation.
