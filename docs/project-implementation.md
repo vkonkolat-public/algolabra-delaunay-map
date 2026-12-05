@@ -49,3 +49,5 @@ Pääohjelma saa syötteeksi tai sen avulla valitaan joukko pisteitä.
 - https://people.csail.mit.edu/indyk/6.838-old/handouts/lec9.pdf
 - Circumcenter: https://ics.uci.edu/~eppstein/junkyard/circumcenter.html
 - Guibas & Stolfi https://dl.acm.org/doi/epdf/10.1145/282918.282923
+- General and Sweepline Algorithm https://people.eecs.berkeley.edu/~jrs/papers/triangle.pdf
+- Shewcuck's error bound check https://people.eecs.berkeley.edu/~jrs/meshpapers/robnotes.pdf
