@@ -20,14 +20,14 @@ def set_up_super_triangle_mesh(points: list[tuple[float, float]]):
     max_y = max(point[1] for point in points)
 
     # Calculate the size of the bounding box
-    dx = abs(max_x - min_x)
-    dy = abs(max_y - min_y)
+    dx = max_x - min_x
+    dy = max_y - min_y
     delta_max = max(dx, dy, 1)
 
     # Create a super triangle that includes all the points
-    p1 = (min_x - 10 * delta_max, min_y - 10 * delta_max)
-    p2 = (max_x + 10 * delta_max, min_y - 10 * delta_max)
-    p3 = ((min_x + max_x)/2, max_y + 10 * delta_max)
+    p1 = (min_x - 10000 * delta_max, min_y - 10000 * delta_max)
+    p2 = (max_x + 10000 * delta_max, min_y - 10000 * delta_max)
+    p3 = ((min_x + max_x) / 2, max_y + 10000 * delta_max)
 
     super_mesh = KonkoMesh([p1, p2, p3])
     super_mesh.add_triangle((0, 1, 2))
@@ -76,7 +76,8 @@ def add_single_point_to_mesh(mesh: KonkoMesh, point: tuple[float, float]) -> Non
 def bowyer_watson(points: list[tuple[float, float]]) -> KonkoMesh:
     if points is None:
         raise ValueError("At least three points are required for triangulation.")
-    points = list(set(points))  # Remove duplicates
+    # CRUCIAL: list(set(points)) causes a huge fuckup in the triangulation, a hack to remnove duplicates is needed
+    points = list(dict.fromkeys(points))
     if len(points) < 3:
         raise ValueError("At least three points are required for triangulation.")
 

@@ -10,7 +10,7 @@ def test_super_triangle_set_up():
     points = [(-1, 0), (1, 0), (0, 1)]
     super_triangle = st(points)
     assert isinstance(super_triangle, KonkoMesh)  
-    assert super_triangle.get_vertices() == [(-21, -20), (21, -20), (0.0, 21)]
+    assert super_triangle.get_vertices() == [(-20001, -20000), (20001, -20000), (0.0, 20001)]
 
 # Add one point in the middle of a triangle and check if the old triangle and edges are removed and new triangles are added
 def test_add_single_point_to_mesh():
@@ -66,3 +66,4 @@ def test_bowyer_watson_with_duplicate_points():
     mesh = bowyer_watson.bowyer_watson(points)
     assert isinstance(mesh, KonkoMesh)
     assert len(mesh.get_vertices()) == len(set(points))  # Ensure duplicates are handled
+    assert mesh.get_vertices() == [(0, 0), (1, 0), (0, 1), (2, 2)]
