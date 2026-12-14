@@ -111,7 +111,7 @@ def bowyer_watson(points: list[tuple[float, float]]) -> KonkoMesh:
 def main() -> None:
     import time
     # visualisation test case
-    # As of 2026-11-21 produces a stable triangulation for 10 points without visual glitches and no crashes.abs
+    # As of 2026-11-21 produces a stable triangulation for 10 points without visual glitches and no crashes.
     # No stress tetsts for perverse behaviour done yet, DEPR_NOTE: maybe 1000 points looking for abnormal exit
     # 2026-12-03 Worked up to 1000 points and 5000 points with noticeable performance drop due to no optimisation
     # The vertices and amount of triangles follow the n points, 2n triangles rule
@@ -121,10 +121,10 @@ def main() -> None:
     # Triangulation took 0.3202 s
     # Triangulation took 1.2311 s
     # Triangulation took 5.1191 s
-    # Algoritmin toimii n^2 tasolla
+    # Algorithm will stay as n^2 efficiency unfortunately.
 
     start_time = time.perf_counter()
-    random_points = matlib_visualiser.create_test_points(400, 1000, 1000)
+    random_points = matlib_visualiser.create_test_points(200, 1000, 1000)
     mesh = bowyer_watson(random_points)
     end_time = time.perf_counter()
 

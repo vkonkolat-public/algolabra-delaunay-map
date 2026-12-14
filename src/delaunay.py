@@ -55,7 +55,7 @@ def main() -> None:
     print("Triangles only in SciPy:", only_in_scipy)
 
     print()
-    print("Let's get Dangerous")
+    print("Let's get Dangerous, starting heavy duty tests")
     print()
 
     points = create_test_points(1002, 1000, 1000)
