@@ -25,7 +25,7 @@ def matlib_visualisation(mesh: KonkoMesh) -> None:
         vertices = [mesh.get_vertices()[i] for i in triangle]
         x_coords = [vertex[0] for vertex in vertices]
         y_coords = [vertex[1] for vertex in vertices]
-        plt.fill(x_coords, y_coords, alpha=0.5)
+        plt.fill(x_coords, y_coords, alpha=0.5, edgecolor='black')
     for vertex in mesh.get_vertices():
         plt.plot(vertex[0], vertex[1], 'o')
     plt.show()

@@ -4,3 +4,6 @@ if __package__:
 else:
     from konkovoronoi import KonkoVoronoi
     import bowyer_watson
+
+
+# Show voronoi and bowyer transposed on top of each other
