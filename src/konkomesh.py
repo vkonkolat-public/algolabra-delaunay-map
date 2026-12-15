@@ -3,7 +3,6 @@ if __package__:
 else: # pragma: no cover
     from triangulate import is_counterclockwise
 
-    
 # KonkoMesh class is for representing a mesh of triangles, edges, and vertices in 2D space.
 # Doesn't innately enforce delaunay triangulation, it's just a data structure
 # Meaning the functionality allows for adding overlapping triangles, lone points and so on
@@ -35,8 +34,13 @@ class KonkoMesh:
     def set_edges(self, edges: list[tuple[int, int]]) -> None:
         self.edges = edges
 
-    # Tässä taitaa tulla oleelliseksi se myötäpäivään/vastapäivään aspekti, jos halutaan half-edget
-    # 14.11.2026 triangulate.py can now tell whether a triangle is clockwise or counterclockwise
+    def get_edge_length(self, edge: tuple[int, int]) -> float:
+        u, v = edge
+        x1, y1 = self.vertices[u]
+        x2, y2 = self.vertices[v]
+        length = ((x2 - x1)**2 + (y2 - y1)**2)**0.5
+        return length
+
     def add_triangle(self, triangle: tuple[int, int, int]) -> None:
         self.triangles.append(triangle)
         self.add_edge((triangle[0], triangle[1]))

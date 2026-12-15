@@ -7,6 +7,8 @@ from src.delaunay import (
 )
 
 SET_RANDOM_SEED = 42
+# NumPy random seed 42 first values are apparently pretty well known and often used.....
+# Keep your eye out for these in "official" graphs and such, they tend to contain the random sequence
 
 def test_compare_triangle_sets_ignores_vertex_and_list_order():
     first = [(0, 1, 2), (2, 3, 4)]

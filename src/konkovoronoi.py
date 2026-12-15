@@ -121,9 +121,9 @@ class KonkoVoronoi:
         for triangle, edge in self.d_triangles_with_edge_that_has_no_adjacent_triangle:
             v1_index = self._d_triangles.index(triangle)
             circumcenter = self.voronoi_vertices[v1_index]
+
             u, v = edge
             direction_vector = (v[0] - u[0], v[1] - u[1])
-
             # Changing to perpendicular is simple 90 degree rotation
             normal_vector = (-direction_vector[1], direction_vector[0])
             # TODO: normalising to get unit vector is not strictly reuiqred but is industry standard

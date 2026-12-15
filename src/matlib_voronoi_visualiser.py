@@ -25,6 +25,9 @@ def create_test_voronoi_integration(num_points: int) -> KonkoVoronoi:
 # Visualises a proper Konkovoronoi object using matplot lib.
 def matlib_voronoi_visualisation(voronoi: KonkoVoronoi) -> None:
     plt.figure()
+    plt.xlim(VISUAL_BOUNDARY[0], VISUAL_BOUNDARY[1])
+    plt.ylim(VISUAL_BOUNDARY[2], VISUAL_BOUNDARY[3])
+
     for vertex in voronoi.voronoi_vertices:
         print(f"voronoi vertex: {vertex}")
         x, y = vertex
@@ -41,8 +44,10 @@ def matlib_voronoi_visualisation(voronoi: KonkoVoronoi) -> None:
                      circumcenter[1] + direction_vector[1] * ray_length)
         plt.plot([circumcenter[0], end_point[0]], [circumcenter[1], end_point[1]], 'g--')
 
+    # TODO Come up with a way to color the areas in voronoi cells
+
     plt.show()
 
 if __name__ == "__main__":
-    voronoi = create_test_voronoi_integration(40)
+    voronoi = create_test_voronoi_integration(160)
     matlib_voronoi_visualisation(voronoi)
