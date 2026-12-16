@@ -43,6 +43,18 @@ def matlib_mst_visualisation(mesh: KonkoMesh) -> None:
     plt.show()
     return
 
+def matlib_mst_visualisation_no_freeze(mesh: KonkoMesh) -> None:
+    plt.figure()
+    for edge in mesh.get_edges():
+        u, v = edge
+        x_coords = [mesh.get_vertices()[u][0], mesh.get_vertices()[v][0]]
+        y_coords = [mesh.get_vertices()[u][1], mesh.get_vertices()[v][1]]
+        plt.plot(x_coords, y_coords, 'b-')
+    for vertex in mesh.get_vertices():
+        plt.plot(vertex[0], vertex[1], 'ro')
+    plt.show()
+    return
+
 if __name__ == "__main__": # pragma: no cover
 
     test_points = create_test_points(6, 1000, 1000)
