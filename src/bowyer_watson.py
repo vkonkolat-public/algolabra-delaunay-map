@@ -89,7 +89,6 @@ def bowyer_watson(points: list[tuple[float, float]]) -> KonkoMesh:
 
     # Step 2: Remove triangles that contain vertices of the super triangle
     # Current iteration of KonkoMesh shoots itself in the foot by not having a sensible way to remove triangles
-    # which are stored in a list    
     super_triangle_indices = {0, 1, 2}
     triangles = [
         tuple(v - 3 if v >= 3 else v for v in triangle)

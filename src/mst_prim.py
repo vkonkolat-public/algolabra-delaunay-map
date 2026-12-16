@@ -1,12 +1,17 @@
-from konkomesh import KonkoMesh
-from bowyer_watson import bowyer_watson
-from matlib_visualiser import create_test_points, matlib_mst_visualisation
+if __package__:
+    from .konkomesh import KonkoMesh
+    from .bowyer_watson import bowyer_watson
+    from .matlib_visualiser import create_test_points, matlib_mst_visualisation
+else:  # pragma: no cover
+    from konkomesh import KonkoMesh
+    from bowyer_watson import bowyer_watson
+    from matlib_visualiser import create_test_points, matlib_mst_visualisation
 
 
 def main() -> None:
     pass
 
-def prim_mst(mesh: KonkoMesh) -> konkoMesh:
+def prim_mst(mesh: KonkoMesh) -> KonkoMesh:
     if mesh is None:
         raise ValueError("Mesh cannot be None.")
     if not mesh.edges:
@@ -51,7 +56,6 @@ def prim_mst(mesh: KonkoMesh) -> konkoMesh:
             connected_vertices.add(shortest_edge[0][1])
 
 
-    print("MST edges:", mst_edges) # NOTE DEBUG PRINTING
     for edge in mst_edges:
         new_mesh.add_edge(edge[0])
 
