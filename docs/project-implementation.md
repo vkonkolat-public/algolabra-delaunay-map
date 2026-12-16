@@ -7,10 +7,9 @@
     Laajojen kielimallien (ChatGPT yms.) käyttö. Mainitse mitä mallia on käytetty ja miten. Mainitse myös mikäli et ole käyttänyt. Tämä on tärkeää!
     Lähteet, joita olet käyttänyt, vain ne joilla oli merkitystä työn kannalta. -->
 
-TODO: Käännä englanniksi ja puhtaaksikirjoita
-
 ## Ohjelman yleisrakenne
 
+The project is a series of python modules that gradually refine an initial input of points to a 80x25 resolution roguelike map
 Pääohjelma saa syötteeksi tai sen avulla valitaan joukko pisteitä.
 
 - Triangulate.py toimii kantavana voimana ja sisältää raskaan trigonometrisen sisällön
@@ -35,7 +34,6 @@ Pääohjelma saa syötteeksi tai sen avulla valitaan joukko pisteitä.
 
 ## Testausvaihe
 - matplotlib tai vastaavaa välittömän visualisaation käyttöön ottamiseen oman käyttöliittymän puuttuessa
-- MATLAB lisenssi ja sen delaunay-algoritmi verrokkina ja luotettavana lopputuloksen tarkistajana
 
 ## Testilaajennukset
 - Testauksessa käytetään paljon visuaalista esitystä joka vaatii nykyisellään moduulien manuaalista ajoa
@@ -51,3 +49,4 @@ Pääohjelma saa syötteeksi tai sen avulla valitaan joukko pisteitä.
 - Guibas & Stolfi https://dl.acm.org/doi/epdf/10.1145/282918.282923
 - General and Sweepline Algorithm https://people.eecs.berkeley.edu/~jrs/papers/triangle.pdf
 - Shewcuck's error bound check https://people.eecs.berkeley.edu/~jrs/meshpapers/robnotes.pdf
+- Algorithms and Networking for Cumputer Games, Jouni Smed, Harri Hakonen, ISBN.10: 0-470-01812-7

@@ -28,7 +28,6 @@ def check_degeneracy(a:tuple[float, float], b:tuple[float, float], c:tuple[float
 # Calculate whether point D is inside the circumcircle of triangle ABC
 # If the determinant is positive, it's inside, negative outside, zero it lies on the circumcircle
 # In use the three first points should remain the same while the fourth one is the point tested
-# TODO: Optimise this part. Store the center and radius of the circumcircle somewhere and test the distance to check inside outside in large sets
 def is_point_in_circumcircle(a:tuple[float, float], b:tuple[float, float], c:tuple[float, float], d:tuple[float, float]) -> bool:
     ax, ay = a
     bx, by = b

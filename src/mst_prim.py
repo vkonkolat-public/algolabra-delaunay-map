@@ -12,9 +12,9 @@ def prim_mst(mesh: KonkoMesh) -> konkoMesh:
     if not mesh.edges:
         raise ValueError("Mesh must have edges to compute MST.")
 
+    # Can this psychobabble be salvaged?
     new_mesh = KonkoMesh(mesh.get_vertices())
     canonised_edge_set = set(tuple(sorted(edge)) for edge in mesh.get_edges())
-    
     sorted_edges = sorted(canonised_edge_set, key=lambda edge: mesh.get_edge_length(edge))
     sorted_edges_plus_length = [(edge, mesh.get_edge_length(edge)) for edge in sorted_edges]
 

@@ -1,7 +1,8 @@
 # Combine and refactor with original visualiser later
 
-VISUAL_BOUNDARY = (-200, 1200, -200, 1200)  # (min_x, max_x, min_y, max_y)
+VISUAL_BOUNDARY = (-100, 1100, -100, 1100)  # (min_x, max_x, min_y, max_y)
 POINT_BOUNDARY = (0, 1000, 0, 1000)  
+EVIL_HACK = (600, 600)
 
 TEST_POINT_RANGE = (1000, 1000)  # width, height
 RAY_LENGTH = 2000  # 
@@ -39,15 +40,20 @@ def matlib_voronoi_visualisation(voronoi: KonkoVoronoi) -> None:
 
     for external_edge in voronoi.boundary_rays:
         circumcenter, direction_vector = external_edge
-        ray_length = RAY_LENGTH 
-        end_point = (circumcenter[0] + direction_vector[0] * ray_length,
-                     circumcenter[1] + direction_vector[1] * ray_length)
-        plt.plot([circumcenter[0], end_point[0]], [circumcenter[1], end_point[1]], 'g--')
+        dx = circumcenter[0] - EVIL_HACK[0]
+        dy = circumcenter[1] - EVIL_HACK[1]
+        if direction_vector[0] * dx + direction_vector[1] * dy < 0:
+            direction_vector = (-direction_vector[0], -direction_vector[1])
 
-    # TODO Come up with a way to color the areas in voronoi cells
+        end_point = (
+            circumcenter[0] + direction_vector[0] * RAY_LENGTH,
+            circumcenter[1] + direction_vector[1] * RAY_LENGTH,
+        )
+
+        plt.plot([circumcenter[0], end_point[0]], [circumcenter[1], end_point[1]], 'g--')
 
     plt.show()
 
 if __name__ == "__main__":
-    voronoi = create_test_voronoi_integration(160)
+    voronoi = create_test_voronoi_integration(400)
     matlib_voronoi_visualisation(voronoi)
