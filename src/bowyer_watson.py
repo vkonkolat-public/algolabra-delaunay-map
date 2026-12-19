@@ -88,7 +88,6 @@ def bowyer_watson(points: list[tuple[float, float]]) -> KonkoMesh:
         add_single_point_to_mesh(mesh, point)
 
     # Step 2: Remove triangles that contain vertices of the super triangle
-    # Current iteration of KonkoMesh shoots itself in the foot by not having a sensible way to remove triangles
     super_triangle_indices = {0, 1, 2}
     triangles = [
         tuple(v - 3 if v >= 3 else v for v in triangle)
@@ -123,7 +122,7 @@ def main() -> None:
     # Algorithm will stay as n^2 efficiency unfortunately.
 
     start_time = time.perf_counter()
-    random_points = matlib_visualiser.create_test_points(200, 1000, 1000)
+    random_points = matlib_visualiser.create_test_points(3200, 1000, 1000)
     mesh = bowyer_watson(random_points)
     end_time = time.perf_counter()
 

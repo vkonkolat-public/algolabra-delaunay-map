@@ -55,5 +55,5 @@ def matlib_voronoi_visualisation(voronoi: KonkoVoronoi) -> None:
     plt.show()
 
 if __name__ == "__main__":
-    voronoi = create_test_voronoi_integration(400)
+    voronoi = create_test_voronoi_integration(100)
     matlib_voronoi_visualisation(voronoi)

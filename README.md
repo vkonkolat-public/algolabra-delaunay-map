@@ -8,7 +8,6 @@ Toiminnallisuus 2026-11-21 rajoittuu ei trianguloidun pistesarjan pisteiden väl
 
 # build and configuration
 
-- %%the usual mumbojumbo, think about pip users too%%
 - uv sync
 
 # Testaus 
